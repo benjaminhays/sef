@@ -1,0 +1,15 @@
+sef - look up Jewish texts from the command line
+================================================
+sef prints passages from the Sefaria library in your terminal.
+
+Anything Sefaria has works: Tanakh, Mishnah, Talmud, Rashi.
+
+    $ sef Genesis 1:1
+    $ sef -e Berakhot 2a
+    $ sef -t jps1985 Genesis 1:1   # pick a version, see sef(1)
+    $ sef Genesis 1 | grep light
+    $ sef                          # interactive
+
+Needs a C99 compiler, make and libcurl with headers for compilation
+
+At runtime, sef needs a network connection (or a local instance of Sefaria).

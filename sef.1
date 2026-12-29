@@ -1,0 +1,60 @@
+.TH SEF 1 2026-12-28 sef\-VERSION
+.SH NAME
+sef \- look up Jewish texts from the command line
+.SH SYNOPSIS
+.B sef
+.RB [ \-e " | " \-h ]
+.RB [ \-nv ]
+.RB [ \-t
+.IR version ]
+.RI [ reference " ...]"
+.SH DESCRIPTION
+.B sef
+prints a passage from the Sefaria library in Hebrew and English, one
+segment per line, with its number and a tab in front. The versions used and
+their licenses follow, on lines starting with "\-\- ".
+.P
+Arguments are joined into a single reference. Without any, references are
+read from standard input, one per line. On a terminal, output goes through
+a pager.
+.SH OPTIONS
+.TP
+.B \-e
+English only.
+.TP
+.B \-h
+Hebrew only.
+.TP
+.B \-n
+Strip vowels and cantillation marks.
+.TP
+.BI \-t " version"
+Use this version for its language, instead of the one in config.h. The
+.I version
+is an abbreviation from config.h, such as jps1985 or koren, or
+"english|title" or "hebrew|title" with the exact title used by Sefaria. May
+be given once per language. Plain "english" or "hebrew" picks Sefaria's default,
+which helps with texts the configured version lacks. An unknown abbreviation prints the list.
+.TP
+.B \-v
+Print version information and exit.
+.SH ENVIRONMENT
+.TP
+.B PAGER
+Pager to use instead of the one in config.h.
+.TP
+.B SEFARIA_API_KEY
+Sent to Sefaria as the API key, if set. Lookups don't need one.
+.SH EXIT STATUS
+0 if every lookup succeeded, 1 otherwise.
+.SH EXAMPLES
+.nf
+sef Genesis 1:1
+sef \-e Berakhot 2a
+sef \-e \-t jps1985 Genesis 1:1
+sef \-t nikkud \-t koren Psalms 23
+sef Rashi on Genesis 1:1
+sef Genesis 1 | grep light
+.fi
+.SH CUSTOMIZATION
+Edit config.h and recompile.
